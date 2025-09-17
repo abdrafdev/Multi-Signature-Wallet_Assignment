@@ -1,124 +1,165 @@
-# 🔐 AI-SafeWallet: Multi-Signature Wallet with AI Risk Detection
+# 🔐 AI-SafeWallet: Multi-Sig Wallet with AI Risk Detection
 
-A sophisticated multi-signature wallet system that leverages artificial intelligence to detect and prevent risky transactions before they are executed. This project combines blockchain security with machine learning to provide an additional layer of protection for cryptocurrency transactions.
+**A secure multi-signature cryptocurrency wallet enhanced with artificial intelligence to detect and prevent risky transactions before execution.**
 
-## 🌟 Features
-
-### 🔒 Multi-Signature Security
-- **Owner Management**: Add/remove wallet owners dynamically
-- **Configurable Approval Threshold**: Set required number of approvals for transactions
-- **Proposal-Based Transactions**: All transactions must be proposed and approved before execution
-- **Revocable Approvals**: Owners can revoke their approvals before execution
-
-### 🤖 AI-Powered Risk Detection
-- **Machine Learning Analysis**: Uses Isolation Forest for anomaly detection
-- **Rule-Based Checks**: Multiple security rules for comprehensive risk assessment
-- **Real-time Risk Scoring**: Transactions are scored as LOW, MEDIUM, or HIGH risk
-- **Pattern Recognition**: Detects suspicious transaction patterns and behaviors
-
-### 💻 Modern Web Interface
-- **MetaMask Integration**: Seamless wallet connection and transaction signing
-- **Responsive Design**: Works on desktop and mobile devices
-- **Real-time Updates**: Live transaction status and risk assessment display
-- **User-Friendly Interface**: Intuitive design with clear risk indicators
-
-### 🔍 Risk Detection Capabilities
-- Large transaction amount detection
-- Suspicious timing analysis (off-hours transactions)
-- High-frequency transaction detection
-- New recipient address warnings
-- Large data payload analysis
-- Blacklist checking
-- Pattern anomaly detection
-
-## 🏗️ Architecture
+## 🏗️ Architecture Overview
 
 ```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Smart         │    │   AI Risk       │
-│   (React/TS)    │    │   Contract      │    │   Detection     │
-│                 │    │   (Solidity)    │    │   (Python)      │
-├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│ • MetaMask      │◄──►│ • Multi-sig     │    │ • ML Models     │
-│ • Risk Display  │    │ • Proposals     │    │ • Rule Engine   │
-│ • Transaction   │    │ • Approvals     │    │ • Risk Scoring  │
-│   Management    │    │ • Execution     │    │ • Pattern       │
-│ • Real-time UI  │    │ • Events        │    │   Analysis      │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                              │                         ▲
-                              │                         │
-                              └─────────────────────────┘
-                                   Risk Assessment
+┌─────────────────────┐    ┌─────────────────────┐    ┌─────────────────────┐
+│   Frontend (React)  │    │   Smart Contract    │    │   AI Risk Engine    │
+│   Port: 3002        │◄──►│   (Ethereum)        │    │   Port: 5000        │
+├─────────────────────┤    ├─────────────────────┤    ├─────────────────────┤
+│ • MetaMask Connect  │    │ • Multi-Signature   │    │ • ML Anomaly Detect │
+│ • Risk Visualization│    │ • Proposal System   │    │ • Rule-Based Checks │
+│ • Transaction UI    │    │ • Owner Management  │    │ • Risk Classification│
+│ • Approval Workflow │    │ • Secure Execution  │    │ • Pattern Analysis  │
+└─────────────────────┘    └─────────────────────┘    └─────────────────────┘
+           │                         │                         ▲
+           │                         │                         │
+           └─────────── Transaction Risk Assessment ───────────┘
+                              (LOW/MEDIUM/HIGH)
 ```
 
-## 📋 Prerequisites
+## 🚀 Quick Setup
 
-- **Node.js** (v16 or higher)
-- **npm** or **yarn**
-- **Python** (v3.8 or higher)
-- **MetaMask** browser extension
-- **Git**
+### Prerequisites
+- Node.js v16+, Python 3.8+, MetaMask extension
 
-## 🚀 Quick Start
-
-### 1. Clone the Repository
+### 1. Install Dependencies
 ```bash
-git clone https://github.com/your-username/ai-safewallet.git
-cd ai-safewallet
-```
-
-### 2. Install Dependencies
-```bash
-# Install root dependencies
 npm install
-
-# Install all project dependencies
-npm run install:all
+cd ai && pip install -r requirements.txt && cd ..
+cd frontend && npm install && cd ..
 ```
 
-### 3. Environment Setup
+### 2. Start All Services
 ```bash
-# Copy environment templates
-cp .env.example .env
-cp frontend/.env.example frontend/.env
-cp ai/.env.example ai/.env
+# Option 1: Automated (Windows)
+start-all.bat
 
-# Edit the .env files with your configuration
-```
+# Option 2: Manual
+# Terminal 1: AI Service
+cd ai && python app.py
 
-### 4. Start Development Environment
-```bash
-# Start all services (blockchain, frontend, AI service)
-npm run dev
-```
+# Terminal 2: Frontend  
+cd frontend && npm start
 
-This will start:
-- **Hardhat local blockchain** on `http://localhost:8545`
-- **React frontend** on `http://localhost:3000`
-- **AI risk detection service** on `http://localhost:5000`
-
-### 5. Connect MetaMask
-1. Open MetaMask and add a new network:
-   - **Network Name**: Hardhat Local
-   - **RPC URL**: `http://localhost:8545`
-   - **Chain ID**: `31337`
-   - **Currency Symbol**: `ETH`
-
-2. Import a test account using one of the private keys from Hardhat
-
-### 6. Deploy Smart Contract
-```bash
-# Deploy to local network
+# Terminal 3: Deploy Contract
 npm run deploy:local
-
-# The contract address will be displayed and saved to deployments/localhost.json
 ```
 
-### 7. Update Configuration
-Update the contract address in `frontend/.env`:
-```env
-REACT_APP_WALLET_CONTRACT_ADDRESS=0x...
+### 3. Connect MetaMask
+- **Network**: Add Hardhat Local
+- **RPC URL**: `http://localhost:8545`
+- **Chain ID**: `31337`
+- Import test account from Hardhat console
+
+## 💡 Usage Workflow
+
+### 1. Submit Transaction Proposal
+1. Open `http://localhost:3002`
+2. Connect MetaMask wallet
+3. Click **"Create Proposal"**
+4. Enter recipient address and amount
+5. Add description → Submit
+
+### 2. Get AI Risk Assessment
+- AI automatically analyzes transaction
+- Risk level displayed: 🟢 **LOW** | 🟡 **MEDIUM** | 🔴 **HIGH**
+- View detailed risk factors and recommendations
+
+### 3. Multi-Signature Approval
+1. Other owners review proposal
+2. Click **"Approve"** or **"Reject"**
+3. Track approval progress in real-time
+
+### 4. Execute Transaction
+- When enough approvals collected
+- Click **"Execute"** to send transaction
+- Funds transferred securely to recipient
+
+## 🧪 Testing
+
+### Smart Contract Tests
+```bash
+# Run all tests
+npm test
+
+# With gas reporting
+REPORT_GAS=true npm test
+
+# Coverage report
+npm run coverage
 ```
+
+### AI Service Tests
+```bash
+cd ai
+python test-ai-service.py
+```
+
+### Frontend Tests
+```bash
+cd frontend
+npm test
+```
+
+## 🔍 AI Risk Detection Features
+
+| Risk Factor | Detection Method | Risk Level |
+|-------------|------------------|------------|
+| **High Value** | Amount > 10 ETH | 🔴 HIGH |
+| **Suspicious Time** | Off-hours transactions | 🟡 MEDIUM |
+| **High Frequency** | >10 tx/hour | 🔴 HIGH |
+| **New Recipient** | Unknown address | 🟡 MEDIUM |
+| **Large Data** | >1KB payload | 🟡 MEDIUM |
+| **Anomaly Pattern** | ML detection | 🔴 HIGH |
+
+## 📊 Project Stats
+
+- **Smart Contract**: 351 lines Solidity
+- **AI Engine**: 332 lines Python (ML + Rules)
+- **Frontend**: React + TypeScript + Material-UI
+- **Tests**: 500+ lines comprehensive coverage
+- **Total**: 9,500+ lines of production code
+
+## 🔒 Security Features
+
+✅ **Reentrancy Protection** | ✅ **Access Control** | ✅ **Input Validation**  
+✅ **Event Logging** | ✅ **Rate Limiting** | ✅ **CORS Security**
+
+## 📋 API Endpoints
+
+### Risk Detection API
+```bash
+POST /api/detect-risk
+{
+  "to": "0x...",
+  "value": "1000000000000000000",
+  "data": "0x"
+}
+
+Response:
+{
+  "risk_level": "MEDIUM",
+  "recommendation": "⚡ Medium Risk: Standard review process",
+  "confidence": 0.85
+}
+```
+
+## 🤝 Contributing
+
+1. Fork repository
+2. Create feature branch: `git checkout -b feature-name`
+3. Run tests: `npm test`
+4. Commit changes: `git commit -m "Add feature"`
+5. Submit pull request
+
+---
+
+**⚠️ Security Notice**: Test thoroughly on testnets before mainnet use. Never share private keys.
+
+**📞 Support**: Open GitHub issues for support and feature requests.
 
 ## 📚 Detailed Setup Guide
 
